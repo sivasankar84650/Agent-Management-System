@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #6ab1ea;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h2 i {
+            margin-right: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 16px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #6ab1ea;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #6ab1ea;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #4a90cf;
+        }
+        
+        .btn-delete {
+            background: #ff6b6b;
+        }
+        
+        .btn-delete:hover {
+            background: #ee5253;
+        }
+        
+        .agent-list {
+            margin-top: 30px;
+        }
+        
+        .agent-item {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .agent-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .agent-info h3 {
+            color: #6ab1ea;
+            margin-bottom: 5px;
+        }
+        
+        .agent-info p {
+            margin-bottom: 3px;
+            opacity: 0.9;
+        }
+        
+        .agent-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+        
+        .error {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+        
+        @media (max-width: 768px) {
+            .agent-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .agent-actions {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Agent Management System</h1>
+            <p class="subtitle">Add, view, and manage your agents with ease</p>
+        </header>
+        
+        <div class="card">
+            <h2><i class="fas fa-user-plus"></i> Add New Agent</h2>
+            <form id="agentForm">
+                <div class="form-group">
+                    <label for="agentName">Full Name</label>
+                    <input type="text" id="agentName" placeholder="Enter agent's full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="agentEmail">Email Address</label>
+                    <input type="email" id="agentEmail" placeholder="Enter agent's email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="agentPhone">Phone Number</label>
+                    <input type="tel" id="agentPhone" placeholder="Enter agent's phone number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="agentDepartment">Department</label>
+                    <input type="text" id="agentDepartment" placeholder="Enter agent's department" required>
+                </div>
+                
+                <button type="submit" class="btn"><i class="fas fa-save"></i> Add Agent</button>
+            </form>
+            
+            <div id="message" class="message"></div>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-users"></i> Agent List</h2>
+            <p>Manage your agents. Click the delete button to remove an agent from the system.</p>
+            
+            <div class="agent-list" id="agentList">
+                <!-- Agents will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize agents array in localStorage if not exists
+        if (!localStorage.getItem('agents')) {
+            localStorage.setItem('agents', JSON.stringify([]));
+        }
+        
+        // DOM elements
+        const agentForm = document.getElementById('agentForm');
+        const agentList = document.getElementById('agentList');
+        const messageDiv = document.getElementById('message');
+        
+        // Display agents on page load
+        document.addEventListener('DOMContentLoaded', displayAgents);
+        
+        // Form submission handler
+        agentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('agentName').value;
+            const email = document.getElementById('agentEmail').value;
+            const phone = document.getElementById('agentPhone').value;
+            const department = document.getElementById('agentDepartment').value;
+            
+            // Create agent object
+            const agent = {
+                id: Date.now(), // Unique ID based on timestamp
+                name,
+                email,
+                phone,
+                department
+            };
+            
+            // Add agent to storage
+            addAgent(agent);
+            
+            // Reset form
+            agentForm.reset();
+        });
+        
+        // Add agent to localStorage
+        function addAgent(agent) {
+            const agents = JSON.parse(localStorage.getItem('agents'));
+            agents.push(agent);
+            localStorage.setItem('agents', JSON.stringify(agents));
+            
+            showMessage('Agent added successfully!', 'success');
+            displayAgents();
+        }
+        
+        // Display agents from localStorage
+        function displayAgents() {
+            const agents = JSON.parse(localStorage.getItem('agents'));
+            
+            if (agents.length === 0) {
+                agentList.innerHTML = '<p>No agents found. Add your first agent above.</p>';
+                return;
+            }
+            
+            agentList.innerHTML = '';
+            
+            agents.forEach(agent => {
+                const agentElement = document.createElement('div');
+                agentElement.className = 'agent-item';
+                agentElement.innerHTML = `
+                    <div class="agent-info">
+                        <h3>${agent.name}</h3>
+                        <p><i class="fas fa-envelope"></i> ${agent.email}</p>
+                        <p><i class="fas fa-phone"></i> ${agent.phone}</p>
+                        <p><i class="fas fa-building"></i> ${agent.department}</p>
+                    </div>
+                    <div class="agent-actions">
+                        <button class="btn btn-delete" onclick="deleteAgent(${agent.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                
+                agentList.appendChild(agentElement);
+            });
+        }
+        
+        // Delete agent function
+        function deleteAgent(id) {
+            if (confirm('Are you sure you want to delete this agent?')) {
+                let agents = JSON.parse(localStorage.getItem('agents'));
+                agents = agents.filter(agent => agent.id !== id);
+                localStorage.setItem('agents', JSON.stringify(agents));
+                
+                showMessage('Agent deleted successfully!', 'success');
+                displayAgents();
+            }
+        }
+        
+        // Show message function
+        function showMessage(message, type) {
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Add some sample data for demonstration
+        function addSampleData() {
+            const agents = JSON.parse(localStorage.getItem('agents'));
+            if (agents.length === 0) {
+                const sampleAgents = [
+                    {
+                        id: 1,
+                        name: 'John Smith',
+                        email: 'john.smith@example.com',
+                        phone: '+1 (555) 123-4567',
+                        department: 'Sales'
+                    },
+                    {
+                        id: 2,
+                        name: 'Emma Johnson',
+                        email: 'emma.johnson@example.com',
+                        phone: '+1 (555) 987-6543',
+                        department: 'Support'
+                    },
+                    {
+                        id: 3,
+                        name: 'Michael Brown',
+                        email: 'michael.brown@example.com',
+                        phone: '+1 (555) 456-7890',
+                        department: 'Marketing'
+                    }
+                ];
+                
+                localStorage.setItem('agents', JSON.stringify(sampleAgents));
+                displayAgents();
+            }
+        }
+        
+        // Add sample data on first load
+        addSampleData();
+    </script>
+</body>
+</html>
